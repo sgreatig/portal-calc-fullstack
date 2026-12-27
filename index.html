@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal Calc & Comunidad — S-GReat-InG</title>
+  <link rel="stylesheet" href="portal.css" />
+</head>
+<body>
+  <div id="animacion-overlay"></div>
+
+  <header class="portal-header">
+    <div class="brand">
+      <h1>S-GReat-InG <span>| Portal Calc</span></h1>
+      <p>Ingeniería, Lógica Digital y Comunidad — Ing. Sinuhé García</p>
+    </div>
+    <div class="visit-badge">
+      👁️ Visitas: <strong id="contador-visitas">...</strong>
+    </div>
+  </header>
+
+  <main class="portal-grid">
+    <!-- Columna Izquierda: Formulario + Muro debajo -->
+    <div class="left-column" style="display:flex; flex-direction:column; gap:18px;">
+      <section class="card form-card">
+        <h2>Deja tu Comentario o Saludo</h2>
+        <p class="subtitle">Llena todos los campos para desbloquear el botón de envío.</p>
+
+        <form id="form-comentario" novalidate>
+          <div class="field">
+            <label for="tipo_comentario">Tipo de participación *</label>
+            <select id="tipo_comentario" required>
+              <option value="Saludo">👋 Saludo</option>
+              <option value="Crítica constructiva">🧱 Crítica constructiva</option>
+              <option value="Sugerencia">💡 Sugerencia</option>
+              <option value="Comentario">💬 Comentario</option>
+              <option value="Reclamación">⚠️ Reclamación</option>
+            </select>
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <label for="nombre">Nombre(s) *</label>
+              <input type="text" id="nombre" placeholder="Ej. Sinuhé" required />
+            </div>
+            <div class="field">
+              <label for="apellidos">Apellidos *</label>
+              <input type="text" id="apellidos" placeholder="Ej. García Reátiga" required />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="escuela_compania">Escuela / Compañía *</label>
+            <input type="text" id="escuela_compania" placeholder="Ej. UAS / S-GReat-InG" required />
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <label for="estado">Estado *</label>
+              <input type="text" id="estado" placeholder="Ej. Sinaloa" required />
+            </div>
+            <div class="field">
+              <label for="ciudad">Ciudad *</label>
+              <input type="text" id="ciudad" placeholder="Ej. Culiacán" required />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="correo">Correo electrónico *</label>
+            <input type="email" id="correo" placeholder="nombre@ejemplo.com" required />
+          </div>
+
+          <div class="field">
+            <label for="mensaje">Mensaje *</label>
+            <textarea id="mensaje" rows="3" placeholder="Escribe tu saludo, sugerencia o crítica constructiva..." required></textarea>
+          </div>
+
+          <div id="estado-form" class="form-hint">🔒 Completa todos los campos para atrapar el botón.</div>
+
+          <div class="runaway-arena" id="runaway-arena">
+            <button type="submit" id="btn-enviar" class="btn-submit locked">Comentar</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card wall-card">
+        <div class="wall-header">
+          <h2>Muro de la Comunidad (<span id="total-resenas">0</span>)</h2>
+          <button type="button" id="btn-refrescar" class="btn-mini">↻ Actualizar</button>
+        </div>
+        <div id="lista-comentarios" class="comments-list">
+          <p class="empty-msg">Cargando comentarios desde PostgreSQL...</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- Columna Derecha: Calculadora Principal -->
+    <section class="right-column">
+      <div class="card" style="padding:12px;">
+        <div class="wall-header" style="margin-bottom:8px;">
+          <h2>🧮 Calculadora Ingeniería & Lógica</h2>
+          <a href="/calc/index.html" target="_blank" class="btn-mini" style="text-decoration:none;">↗ Pantalla completa</a>
+        </div>
+        <iframe src="/calc/index.html" title="Calculadora Ingeniería & Lógica" style="width:100%; height:670px; border:1px solid #313244; border-radius:10px; background:#1e1e2e;"></iframe>
+      </div>
+    </section>
+  </main>
+
+  <script src="portal.js"></script>
+</body>
+</html>

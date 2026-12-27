@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#1e1e2e" />
+  <title>Calc Ingeniería & Lógica Digital</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-container">
+    <header class="app-header">
+      <h1>Calc Ingeniería & Lógica</h1>
+      <button id="btn-lang" class="badge" style="border:1px solid #89b4fa;cursor:pointer;margin-right:6px;">EN</button><span class="badge">v2.0</span>
+    </header>
+
+    <!-- Navegación por Pestañas -->
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="tab-cientifica">Científica</button>
+      <button class="tab-btn" data-tab="tab-booleana">Booleana</button>
+      <button class="tab-btn" data-tab="tab-bases">Bases</button>
+      <button class="tab-btn" data-tab="tab-guia">? Guía</button>
+    </nav>
+
+    <!-- ================= PESTAÑA 1: CIENTÍFICA E INGENIERÍA ================= -->
+    <section id="tab-cientifica" class="tab-content active">
+      <div class="hist-bar"><button type="button" class="btn-hist-toggle" data-hist="sci">🕒 Historial (0) ▼</button></div>
+      <div id="hist-drawer-sci" class="hist-drawer hidden">
+        <div class="hist-drawer-top"><span>Toca para cargar:</span><button type="button" class="btn-hist-clear" data-hist="sci">Limpiar</button></div>
+        <ul id="hist-list-sci" class="hist-list"></ul>
+      </div>
+      <input type="text" id="pantalla-cientifica" class="display" readonly placeholder="0" />
+
+      <div class="sub-bar">
+        <span class="label-si">Prefijos SI:</span>
+        <button id="btn-modo-angular" class="btn-mode deg">Modo: DEG</button>
+      </div>
+
+      <div class="grid-prefijos">
+        <button class="btn-si" data-val="×10^-12">p</button>
+        <button class="btn-si" data-val="×10^-9">n</button>
+        <button class="btn-si" data-val="×10^-6">µ</button>
+        <button class="btn-si" data-val="×10^-3">m</button>
+        <button class="btn-si" data-val="×10^3">k</button>
+        <button class="btn-si" data-val="×10^6">M</button>
+        <button class="btn-si" data-val="×10^9">G</button>
+        <button class="btn-si" data-val="×10^12">T</button>
+      </div>
+
+      <div class="grid-cientifica">
+        <!-- 3 filas superiores compactas -->
+        <button class="btn-fn compact" data-val="sin(">sin(</button>
+        <button class="btn-fn compact" data-val="cos(">cos(</button>
+        <button class="btn-fn compact" data-val="tan(">tan(</button>
+        <button class="btn-fn compact" data-val="log(">log(</button>
+        <button class="btn-danger compact" data-val="C">C</button>
+
+        <button class="btn-fn compact" data-val="sin⁻¹(">sin⁻¹(</button>
+        <button class="btn-fn compact" data-val="cos⁻¹(">cos⁻¹(</button>
+        <button class="btn-fn compact" data-val="tan⁻¹(">tan⁻¹(</button>
+        <button class="btn-fn compact" data-val="ln(">ln(</button>
+        <button class="btn-danger compact" data-val="DEL">←</button>
+
+        <button class="btn-fn compact" data-val="√(">√(</button>
+        <button class="btn-fn compact" data-val="∛(">∛(</button>
+        <button class="btn-fn compact" data-val="ˣ√(">ˣ√(</button>
+        <button class="btn-fn compact" data-val="^">^</button>
+        <button class="btn-fn compact" data-val="π">π</button>
+
+        <!-- 4 filas principales -->
+        <button class="btn-num" data-val="7">7</button>
+        <button class="btn-num" data-val="8">8</button>
+        <button class="btn-num" data-val="9">9</button>
+        <button class="btn-op" data-val="÷">÷</button>
+        <div class="split-par">
+          <button class="btn-fn" data-val="(">(</button>
+          <button class="btn-fn" data-val=")">)</button>
+        </div>
+
+        <button class="btn-num" data-val="4">4</button>
+        <button class="btn-num" data-val="5">5</button>
+        <button class="btn-num" data-val="6">6</button>
+        <button class="btn-op" data-val="×">×</button>
+        <button class="btn-fn" data-val="%">%</button>
+
+        <button class="btn-num" data-val="1">1</button>
+        <button class="btn-num" data-val="2">2</button>
+        <button class="btn-num" data-val="3">3</button>
+        <button class="btn-op" data-val="-">-</button>
+        <button class="btn-fn" data-val="R→P(">R→P(</button>
+
+        <button class="btn-num" data-val="0">0</button>
+        <button class="btn-num" data-val=".">.</button>
+        <button class="btn-num" data-val=",">,</button>
+        <button class="btn-op" data-val="+">+</button>
+        <button class="btn-eq" data-val="=">=</button>
+      </div>
+    </section>
+
+    <!-- ================= PESTAÑA 2: ÁLGEBRA BOOLEANA ================= -->
+    <section id="tab-booleana" class="tab-content">
+      <div class="hist-bar"><button type="button" class="btn-hist-toggle" data-hist="bool">🕒 Historial (0) ▼</button></div>
+      <div id="hist-drawer-bool" class="hist-drawer hidden">
+        <div class="hist-drawer-top"><span>Toca para cargar:</span><button type="button" class="btn-hist-clear" data-hist="bool">Limpiar</button></div>
+        <ul id="hist-list-bool" class="hist-list"></ul>
+      </div>
+      <div class="input-row">
+        <input type="text" id="input-booleana" class="display-small" placeholder="Ej. (A'BC) or (CD)" />
+        <button id="btn-bool-del" class="btn-danger mini">←</button>
+        <button id="btn-bool-clear" class="btn-danger mini">C</button>
+      </div>
+
+      <div class="grid-bool-vars">
+        <button class="btn-si" data-bval="A">A</button>
+        <button class="btn-si" data-bval="B">B</button>
+        <button class="btn-si" data-bval="C">C</button>
+        <button class="btn-si" data-bval="D">D</button>
+        <button class="btn-si" data-bval="'">'</button>
+        <button class="btn-si" data-bval="(">(</button>
+        <button class="btn-si" data-bval=")">)</button>
+        <button class="btn-si" data-bval="+">+</button>
+      </div>
+
+      <div class="grid-bool-gates">
+        <button class="btn-fn" data-bval=" AND ">AND</button>
+        <button class="btn-fn" data-bval=" OR ">OR</button>
+        <button class="btn-fn" data-bval=" XOR ">XOR</button>
+        <button class="btn-fn" data-bval=" NAND ">NAND</button>
+        <button class="btn-fn" data-bval=" NOR ">NOR</button>
+        <button class="btn-fn" data-bval=" XNOR ">XNOR</button>
+        <button class="btn-fn" data-bval=" NOT ">NOT</button>
+      </div>
+
+      <div class="checks-row">
+        <label><input type="checkbox" id="chk-A" /> A=1</label>
+        <label><input type="checkbox" id="chk-B" /> B=1</label>
+        <label><input type="checkbox" id="chk-C" /> C=1</label>
+        <label><input type="checkbox" id="chk-D" /> D=1</label>
+        <button id="btn-eval-bool" class="btn-eq small-eval">Evaluar (=)</button>
+      </div>
+
+      <div id="salida-booleana" class="result-banner">SALIDA ACTUAL: -</div>
+
+      <div id="ecuaciones-booleana" class="eq-box">
+        <div><strong>Ecuación Reducida:</strong> -</div>
+        <div><strong>Equiv. De Morgan:</strong> -</div>
+      </div>
+
+      <pre id="tabla-verdad" class="truth-table">Tabla de verdad aquí...</pre>
+    </section>
+
+    <!-- ================= PESTAÑA 3: BASES Y BITS ================= -->
+    <section id="tab-bases" class="tab-content">
+      <div class="hist-bar"><button type="button" class="btn-hist-toggle" data-hist="base">🕒 Historial (0) ▼</button></div>
+      <div id="hist-drawer-base" class="hist-drawer hidden">
+        <div class="hist-drawer-top"><span>Toca para cargar:</span><button type="button" class="btn-hist-clear" data-hist="base">Limpiar</button></div>
+        <ul id="hist-list-base" class="hist-list"></ul>
+      </div>
+      <div class="base-group">
+        <label>Valor 1:</label>
+        <input type="text" id="base-val1" class="display-small" placeholder="Ej. FF o 1010" />
+        <div class="radio-group" id="base1-radios">
+          <button class="rad-btn active" data-base="10">DEC</button>
+          <button class="rad-btn" data-base="2">BIN</button>
+          <button class="rad-btn" data-base="16">HEX</button>
+          <button class="rad-btn" data-base="8">OCT</button>
+        </div>
+      </div>
+
+      <div class="op-bases-row" id="base-ops" style="grid-template-columns: repeat(6, 1fr);">
+        <button class="op-b-btn active" data-op="+">+</button>
+        <button class="op-b-btn" data-op="-">-</button>
+        <button class="op-b-btn" data-op="*">×</button>
+        <button class="op-b-btn" data-op="/">÷</button>
+        <button class="op-b-btn" data-op="<<">&lt;&lt;</button>
+        <button class="op-b-btn" data-op=">>">&gt;&gt;</button>
+      </div>
+
+      <div class="base-group">
+        <label>Valor 2 (0 para solo convertir):</label>
+        <input type="text" id="base-val2" class="display-small" value="0" />
+        <div class="radio-group" id="base2-radios">
+          <button class="rad-btn active" data-base="10">DEC</button>
+          <button class="rad-btn" data-base="2">BIN</button>
+          <button class="rad-btn" data-base="16">HEX</button>
+          <button class="rad-btn" data-base="8">OCT</button>
+        </div>
+      </div>
+
+      <div class="actions-bases">
+        <button id="btn-bases-clear" class="btn-danger">Limpiar</button>
+        <button id="btn-bases-calc" class="btn-eq">Calcular / Convertir (=)</button>
+      </div>
+
+      <div class="bases-results">
+        <div class="res-card"><span>DEC (10)</span><strong id="res-dec">-</strong></div>
+        <div class="res-card"><span>BIN (2)</span><strong id="res-bin">-</strong></div>
+        <div class="res-card"><span>HEX (16)</span><strong id="res-hex">-</strong></div>
+        <div class="res-card"><span>OCT (8)</span><strong id="res-oct">-</strong></div>
+      </div>
+    </section>
+
+    <!-- ================= PESTAÑA 4: GUÍA RÁPIDA ================= -->
+    <section id="tab-guia" class="tab-content">
+      <div class="demo-buttons">
+        <button id="demo-fasor" class="btn-si">Probar R→P(3,4)</button>
+        <button id="demo-bool" class="btn-eq">Probar (A'BC) or (CD)</button>
+        <button id="demo-hex" class="btn-fn">Probar HEX FF</button>
+      </div>
+      <div class="guide-text">
+        <h3>1. Científica e Ingeniería</h3>
+        <p>• <strong>DEG / RAD:</strong> Alterna entre grados y radianes.</p>
+        <p>• <strong>Prefijos SI:</strong> Escala valores (ej. <code>10k × 2m = 20</code>).</p>
+        <p>• <strong>Raíces y Factorial:</strong> <code>√(81)</code>, <code>∛(27)</code>, <code>4ˣ√16</code>, <code>5!</code>.</p>
+        <p>• <strong>Porcentaje y Módulo (%):</strong> Tras un número solo (<code>50%</code> o <code>200×15%</code>) calcula porcentaje; entre dos números (<code>17%5</code>) calcula módulo/residuo (<code>2</code>).</p>
+        <p>• <strong>Fasores e Historial (🕒):</strong> Usa <code>R→P(3,4)</code> con coma <code>,</code> y toca el historial arriba para reutilizar cálculos.</p>
+
+        <h3>2. Álgebra Booleana</h3>
+        <p>• Usa <code>'</code> para negar (<code>A'</code> = NOT A) y variables <code>A, B, C, D</code>.</p>
+        <p>• Genera salida puntual, ecuación reducida (<strong>Quine-McCluskey</strong>), equivalencia <strong>De Morgan</strong> y tabla de verdad.</p>
+
+        <h3>3. Bases & Bits</h3>
+        <p>• Al cambiar <code>DEC/BIN/HEX/OCT</code> convierte automáticamente el número en pantalla; opera <code>+ - × ÷</code> o corrimiento de bits (<code>&lt;&lt;</code>, <code>&gt;&gt;</code>) entre distintas bases.</p>
+        <p class="author">Desarrollado por: Ing. Sinuhé de Jesús García Reátiga</p>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+<script src="i18n.js"></script>
+</body>
+</html>
